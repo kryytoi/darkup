@@ -1,0 +1,700 @@
+.collection-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.collection-guest,
+.collection-empty,
+.collect-section,
+.reward-number,
+.quest-top,
+.quest-box,
+.claim-receipt,
+.collect-dialog-head,
+.case-prize,
+.history-page-links,
+.profile-title,
+.profile-head,
+.advent-summary small,
+.account-stats,
+.collection-tabs {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.collection-guest {
+  justify-content: space-between;
+  gap: 18px;
+  margin: 16px 0;
+}
+.collection-guest p,
+.collection-empty {
+  color: var(--muted);
+}
+.collection-empty {
+  align-items: flex-start;
+}
+.collection-empty > svg {
+  flex: none;
+}
+.collect-section {
+  margin: 25px 0 14px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.collect-section small {
+  font:
+    400 12px/1.4 "Inter Variable",
+    sans-serif;
+  letter-spacing: 0;
+}
+.collection-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+.collection-filters .search {
+  min-width: 160px;
+  flex: 1;
+}
+.collection-filters select {
+  max-width: 100%;
+}
+.inventory-grid,
+.quest-grid,
+.box-grid,
+.calendar-grid,
+.achievement-grid {
+  display: grid;
+  gap: 12px;
+}
+.inventory-grid {
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+}
+.inv-item {
+  position: relative;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--rarity);
+  background: var(--panel);
+  border-radius: 10px;
+  min-width: 0;
+}
+.inv-item:hover {
+  border-color: var(--rarity);
+  background: var(--panel2);
+}
+.inv-item img {
+  width: 100%;
+  height: 100px;
+  object-fit: contain;
+}
+.inv-rarity {
+  color: var(--rarity);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+}
+.inv-item strong {
+  font-family: "Rubik Variable", sans-serif;
+  font-size: 17px;
+}
+.inv-item small {
+  font-size: 12px;
+}
+.collect-dialog {
+  position: fixed;
+  z-index: 32;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, calc(100% - 32px));
+  max-height: 85dvh;
+  overflow: auto;
+  background: var(--panel);
+  box-shadow: 0 18px 60px #080d1280;
+}
+.collect-dialog-head,
+.case-prize,
+.quest-top {
+  justify-content: space-between;
+}
+.dialog-art {
+  width: 100%;
+  height: 136px;
+  object-fit: contain;
+  margin-bottom: 12px;
+  background: var(--panel2);
+  border-radius: 8px;
+}
+.collect-dialog h2 {
+  margin: 0 0 3px;
+}
+.collect-dialog p {
+  color: var(--muted);
+}
+.collect-facts {
+  margin: 14px 0 18px;
+}
+.collect-facts > div {
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.collect-facts dt {
+  color: var(--muted);
+  font-size: 12px;
+  flex: none;
+}
+.collect-facts dd {
+  margin: 0;
+  text-align: right;
+}
+.collect-id {
+  font:
+    11px/1.4 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.box-grid,
+.quest-grid,
+.achievement-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.box-card {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.box-card .collect-action {
+  grid-column: 1/-1;
+}
+.box-card p,
+.case-definition p,
+.quest-card > p,
+.advent-summary p,
+.calendar-caption,
+.achievement p,
+.profile-id {
+  color: var(--muted);
+  font-size: 13px;
+}
+.box-art {
+  height: 72px;
+  background: var(--panel2);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+.box-art img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+.case-cover {
+  height: 112px;
+  border-radius: 8px;
+  background: var(--panel2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 13px;
+  gap: 12px;
+}
+.case-cover img {
+  height: 97px;
+  width: 100px;
+  object-fit: contain;
+}
+.case-cover .case-drop {
+  height: 72px;
+  width: 85px;
+}
+.case-prize {
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+  padding-top: 10px;
+}
+.quest-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quest-card.quest-ready {
+  border-color: var(--gold);
+}
+.quest-top {
+  align-items: flex-start;
+}
+.reward-number {
+  color: var(--gold);
+  flex: none;
+  gap: 4px;
+  font-weight: 650;
+}
+.quest-box {
+  color: var(--ice);
+  font-size: 12px;
+}
+.quest-end {
+  margin-top: auto;
+  display: grid;
+  gap: 10px;
+  padding-top: 10px;
+}
+.quest-end label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.quest-end progress,
+.profile-level progress {
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  grid-column: 1/-1;
+  background: var(--line);
+}
+.quest-end progress::-webkit-progress-bar,
+.profile-level progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.quest-end progress::-webkit-progress-value,
+.profile-level progress::-webkit-progress-value {
+  background: var(--lime);
+  border-radius: 4px;
+}
+.quest-end progress::-moz-progress-bar,
+.profile-level progress::-moz-progress-bar {
+  background: var(--lime);
+  border-radius: 4px;
+}
+.quest-end .btn {
+  min-height: 36px;
+  font-size: 12px;
+}
+.collect-action .notice {
+  font-size: 13px;
+}
+.claim-receipt {
+  padding-top: 8px;
+  color: var(--lime);
+  font-size: 12px;
+}
+.claim-receipt svg {
+  flex: none;
+}
+.claim-receipt .receipt-art {
+  width: 49px;
+  height: 35px;
+  object-fit: contain;
+}
+.spin {
+  animation: collection-spin 1s linear infinite;
+}
+@keyframes collection-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.advent-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--panel);
+  border-color: var(--line);
+}
+.advent-token {
+  background: var(--panel2);
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  flex: none;
+  border-radius: 12px;
+}
+.advent-token img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+.advent-summary h2 {
+  font-size: 25px;
+  margin: 6px 0;
+}
+.advent-summary small {
+  color: var(--ice);
+}
+.advent-hero > .collect-action {
+  margin-left: auto;
+  flex: none;
+}
+.calendar-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+.day-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  gap: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+.day-cell > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--muted);
+}
+.day-cell img {
+  width: 65px;
+  height: 59px;
+  object-fit: contain;
+}
+.day-cell .day-points {
+  color: var(--gold);
+  margin: 12px 0;
+}
+.day-cell > span {
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+  min-height: 2.6em;
+}
+.day-current {
+  background: var(--panel2);
+  border-color: var(--lime);
+}
+.day-obtained {
+  border-color: var(--line);
+}
+.day-current > div,
+.day-obtained > div {
+  color: var(--lime);
+}
+.calendar-caption {
+  margin: 13px 0;
+}
+.profile-head {
+  padding: 22px;
+  gap: 18px;
+  flex-wrap: wrap;
+  background: var(--panel);
+}
+.profile-avatar {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 3px solid var(--line);
+  border-radius: 17px;
+  background: var(--panel2);
+}
+.frame-frost-frame {
+  border-color: var(--ice);
+  background: var(--panel2);
+}
+.frame-vip {
+  border-color: var(--gold);
+  background: var(--panel2);
+}
+.profile-vip {
+  border-color: var(--gold);
+}
+.profile-avatar img {
+  width: 77px;
+  height: 77px;
+  object-fit: contain;
+}
+.profile-title {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.profile-title h2 {
+  margin: 0;
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+.vip-mark {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.profile-head p {
+  margin: 4px 0;
+}
+.profile-info {
+  min-width: 0;
+  flex: 1;
+}
+.profile-id {
+  overflow-wrap: anywhere;
+}
+.profile-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.profile-columns > .panel {
+  min-width: 0;
+}
+.profile-columns p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.account-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 14px 0;
+  gap: 9px;
+}
+.account-stats > div {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 14px;
+}
+.account-stats dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.account-stats dd {
+  margin: 3px 0 0;
+  font:
+    550 25px/1.2 "Rubik Variable",
+    sans-serif;
+}
+.profile-editor fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 12px;
+}
+.profile-editor legend,
+.profile-editor > label {
+  font-size: 13px;
+  display: block;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.profile-editor > label select {
+  display: block;
+  margin: 5px 0 14px;
+  width: 100%;
+}
+.avatar-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.avatar-picker button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  border-radius: 10px;
+}
+.avatar-picker button[aria-pressed="true"] {
+  border: 2px solid var(--lime);
+}
+.avatar-picker img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.vip-benefits > .collect-action,
+.vip-benefits > .text-link {
+  margin-top: 14px;
+}
+.profile-level {
+  font-size: 12px;
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+}
+.achievement {
+  display: grid;
+  gap: 8px;
+}
+.achievement > svg {
+  color: var(--muted);
+}
+.achievement.earned > svg {
+  color: var(--gold);
+}
+.collection-tabs {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 12px;
+}
+.collection-tabs a {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px 15px;
+}
+.collection-tabs [aria-current="page"] {
+  border-color: var(--ice);
+  background: var(--panel2);
+}
+.history-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.history-row:first-child {
+  padding-top: 0;
+}
+.history-row:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.history-row small,
+.history-row details {
+  font-size: 12px;
+  color: var(--muted);
+}
+.history-row details {
+  margin-top: 4px;
+}
+.history-row summary {
+  display: inline-block;
+}
+.history-row summary:hover {
+  text-decoration: underline;
+}
+.history-row details[open] summary {
+  margin-right: 9px;
+}
+.history-row .score {
+  color: var(--ice);
+  font-weight: 600;
+}
+.history-page-links {
+  justify-content: space-between;
+  margin-top: 12px;
+  color: var(--muted);
+}
+.history-page-links > div {
+  display: flex;
+  gap: 12px;
+}
+.history-page-links a {
+  color: var(--ice);
+}
+@media (max-width: 1050px) {
+  .calendar-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .calendar-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .collection-guest,
+  .advent-hero {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .advent-hero {
+    gap: 12px;
+  }
+  .advent-hero > .collect-action {
+    margin: 0;
+  }
+  .advent-summary {
+    flex: 1;
+    min-width: 150px;
+  }
+  .advent-token {
+    width: 68px;
+    height: 68px;
+  }
+  .advent-token img {
+    width: 60px;
+    height: 60px;
+  }
+  .collection-filters .search {
+    flex-basis: 100%;
+  }
+  .collection-filters select {
+    min-width: 0;
+    flex: 1;
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .inventory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .inv-item {
+    padding: 9px;
+  }
+  .inv-item img {
+    height: 80px;
+  }
+  .inv-item strong {
+    font-size: 15px;
+  }
+  .profile-columns {
+    grid-template-columns: 1fr;
+  }
+  .account-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .profile-head {
+    padding: 14px;
+    gap: 10px;
+  }
+  .profile-avatar {
+    width: 60px;
+    height: 60px;
+  }
+  .profile-avatar img {
+    width: 55px;
+    height: 55px;
+  }
+  .profile-title h2 {
+    font-size: 19px;
+  }
+  .collection-head {
+    align-items: flex-start;
+  }
+  .day-cell {
+    padding: 8px;
+  }
+  .reward-number {
+    font-size: 13px;
+  }
+}

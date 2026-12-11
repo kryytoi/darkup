@@ -1,0 +1,181 @@
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.6fr) minmax(205px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.arena {
+  overflow: hidden;
+  padding: 0;
+}
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 16px 20px;
+  background: #222c33;
+}
+.hud span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.hud b {
+  margin-left: 4px;
+  color: var(--text);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.game-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.game-scene > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.scene-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  background: #192a35b5;
+}
+.scene-overlay strong {
+  font:
+    600 clamp(20px, 3vw, 32px) "Rubik Variable",
+    sans-serif;
+}
+.controls {
+  display: flex;
+  gap: 9px;
+  padding: 14px;
+  align-items: center;
+}
+.controls > .icon-btn {
+  margin-left: auto;
+}
+.game-settings {
+  display: grid;
+  gap: 14px;
+}
+.game-settings h2 {
+  margin: 0;
+}
+.game-settings label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.game-settings label input,
+.game-settings label select {
+  color: var(--text);
+  font-size: 14px;
+  min-height: 40px;
+}
+.game-settings p {
+  font-size: 13px;
+}
+.game-settings > .icon-btn {
+  justify-self: start;
+}
+.mine-field {
+  display: grid;
+  gap: clamp(4px, 0.75vw, 10px);
+  max-width: 460px;
+  padding: 18px;
+  margin: 0 auto;
+}
+.mine-field button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  aspect-ratio: 1;
+  background: #54747c;
+  border: 1px solid #80969b;
+  border-bottom: 4px solid #3f5c66;
+  color: #ffe19c;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.mine-field button i {
+  width: 14px;
+  height: 2px;
+  background: #a3bbbb;
+  transform: rotate(-32deg);
+}
+.mine-field button:disabled {
+  opacity: 1;
+}
+.mine-field .safe {
+  background: #bad0c9;
+  color: #a57127;
+  animation: tileOpen 0.22s ease-out;
+}
+.mine-field .mine {
+  background: #8b5651;
+  color: #ffdad2;
+  animation: tileOpen 0.25s ease-out;
+}
+.round-outcome {
+  margin: 0 18px 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.round-outcome h2 {
+  margin: 0 0 4px;
+}
+.round-outcome p {
+  color: var(--ice);
+}
+@keyframes tileOpen {
+  0% {
+    transform: scale(0.86);
+  }
+  65% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (max-width: 980px) {
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 10px;
+  }
+  .hud {
+    gap: 10px;
+    padding: 12px;
+  }
+}
+@media (max-width: 720px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+  .mine-field {
+    max-width: 370px;
+  }
+  .game-settings {
+    gap: 10px;
+  }
+  .controls {
+    padding: 10px;
+  }
+  .hud span {
+    font-size: 11px;
+  }
+  .hud b {
+    font-size: 13px;
+  }
+  .scene-overlay strong {
+    font-size: 20px;
+  }
+}
