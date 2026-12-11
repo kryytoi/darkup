@@ -7,6 +7,7 @@ import { mineMultiplier, type MineDifficulty } from "@/lib/games/engine";
 import { command, errorText } from "@/lib/client";
 import { Button } from "../ui/button";
 import { SoundButton, useSound } from "../sound";
+import { useHydrated } from "../use-hydrated";
 export type MineView = {
   id: string;
   size: number;
@@ -36,6 +37,7 @@ export function Mines({
     key = useRef<string | null>(null),
     router = useRouter(),
     sound = useSound();
+  const ready = useHydrated();
   const active = round?.status === "active",
     shown = round?.size ?? size;
   async function action(kind: "start" | "reveal" | "stopMines", cell?: number) {
@@ -105,7 +107,7 @@ export function Mines({
               <button
                 key={i}
                 onClick={() => action("reveal", i)}
-                disabled={!active || safe || busy}
+                disabled={!ready || !active || safe || busy}
                 className={safe ? "safe" : mine ? "mine" : ""}
                 aria-label={
                   "Клетка " +
@@ -133,7 +135,7 @@ export function Mines({
           Размер
           <select
             value={size}
-            disabled={active}
+            disabled={!ready || active || busy}
             onChange={(e) => {
               setSize(+e.target.value);
               setRound(null);
@@ -153,7 +155,7 @@ export function Mines({
             min={1}
             max={15}
             value={count}
-            disabled={active}
+            disabled={!ready || active || busy}
             onChange={(e) =>
               setCount(Math.max(1, Math.min(15, +e.target.value)))
             }
@@ -163,7 +165,7 @@ export function Mines({
           Сложность
           <select
             value={mode}
-            disabled={active}
+            disabled={!ready || active || busy}
             onChange={(e) => setMode(e.target.value as MineDifficulty)}
           >
             <option value="easy">Easy · +0,25</option>
@@ -174,14 +176,14 @@ export function Mines({
         {signed ? (
           active ? (
             <Button
-              disabled={busy || !round.opened.length}
+              disabled={!ready || busy || !round.opened.length}
               onClick={() => action("stopMines")}
             >
               <Flag />
               Завершить
             </Button>
           ) : (
-            <Button disabled={busy} onClick={() => action("start")}>
+            <Button disabled={!ready || busy} onClick={() => action("start")}>
               <Play />
               {round ? "Новая игра" : "Начать игру"}
             </Button>

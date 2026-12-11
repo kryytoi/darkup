@@ -1,14 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { ArrowRight, Eye, EyeOff, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { errorText, post } from "@/lib/client";
 
-const subscribe = () => () => {};
-const clientReady = () => true;
-const serverReady = () => false;
+import { useHydrated } from "@/components/use-hydrated";
 
 export function AuthForm({
   mode,
@@ -18,7 +16,7 @@ export function AuthForm({
   next: string;
 }) {
   const registering = mode === "register";
-  const ready = useSyncExternalStore(subscribe, clientReady, serverReady);
+  const ready = useHydrated();
   const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
