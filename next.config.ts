@@ -3,6 +3,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   reactStrictMode: true,
+  serverExternalPackages: ["ws", "@neondatabase/serverless"],
   async headers() {
     return [
       {

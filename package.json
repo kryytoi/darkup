@@ -10,7 +10,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "db:migrate": "tsx --env-file-if-exists=.env.local scripts/migrate.ts",
     "db:verify": "tsx --env-file-if-exists=.env.local scripts/verify-db.ts",
     "test": "tsx --test tests/*.test.ts"
@@ -33,6 +33,11 @@
     "tailwind-merge": "^3.7.3",
     "ws": "^8.23.2",
     "zod": "^4.6.7"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    }
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
